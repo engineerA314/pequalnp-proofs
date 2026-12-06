@@ -1,0 +1,8 @@
+∀ c : ℕ, ∃ w0 : ℕ, ∀ w : ℕ, w0 ≤ w → ∀ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C →
+  (∀ x : Fin (2 * w * 2 ^ w) → Bool,
+    (C.eval (List.ofFn x) = true ↔
+      ∀ i j : ℕ, i < 2 ^ w → j < 2 ^ w → i ≠ j →
+        ∃ b : ℕ, b < 2 * w ∧
+          (List.ofFn x).getD (i * (2 * w) + b) false ≠ (List.ofFn x).getD (j * (2 * w) + b) false)) →
+  c * (2 * w * 2 ^ w) < C.size
