@@ -1,0 +1,117 @@
+Verification of the element-distinctness follow-up
+Local runs on 2026-12-06 in Korea.
+
+The native workspace lists only the original OpenGoat definitions and the pinned
+OpenGoat Mathlib dependency tree. Full runs used the original pinned Weis file,
+the L-clb-395 port and its recorded dependencies. Pinned package caches were reused.
+Each kernel check below used leanchecker --fresh. The named axiom reports include
+transitive dependencies. Lines below are selected from successful local runs.
+
+Isolated native run, OpenGoat Lean 4.36.0
+=========================================
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (3860 jobs).
+'OpenGoat395.Research.Native.shared_wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Native.inequality_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Separate.oneHot_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.DisjointRank.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Communication.interaction_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Communication.interaction_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.reads_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.values_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.shared_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.shared_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.split_ED' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.native_shared_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_size' depends on axioms: [propext, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.hit_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running leanchecker --fresh PEqualNP.Research395.Native
+Fresh kernel replay passed for PEqualNP.Research395.Native. Audited 16 declarations.
+
+Full run, OpenGoat Lean 4.36.0
+==============================
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (6970 jobs).
+'PEqualNP.Outside.L_clb_395' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Native.shared_wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Native.inequality_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Separate.oneHot_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.DisjointRank.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Communication.interaction_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Communication.interaction_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.reads_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.values_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.shared_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.shared_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.split_ED' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.native_shared_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_size' depends on axioms: [propext, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.hit_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Table.canonical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Table.total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Padded.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Padded.not_linear_SIZE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Slice.monotone' depends on axioms: [propext]
+'OpenGoat395.Research.Slice.middle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.incidence_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.crown_encoder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running leanchecker --fresh PEqualNP.Research395.All
+Fresh kernel replay passed for PEqualNP.Research395.All. Audited 25 declarations.
+
+Full run, Weis Lean 4.34.1
+==========================
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (3427 jobs).
+'PEqualNP.Outside.L_clb_395' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Native.shared_wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Native.inequality_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Separate.oneHot_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.DisjointRank.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Communication.interaction_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Communication.interaction_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.reads_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.values_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.shared_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.shared_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.split_ED' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Front.native_shared_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_size' depends on axioms: [propext, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.decoder_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.hit_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Table.canonical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Table.total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Padded.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Padded.not_linear_SIZE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Slice.monotone' depends on axioms: [propext]
+'OpenGoat395.Research.Slice.middle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.incidence_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat395.Research.Incidence.crown_encoder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running leanchecker --fresh PEqualNP.Research395.All
+Fresh kernel replay passed for PEqualNP.Research395.All. Audited 25 declarations.
+
+Independent one-file exports in the isolated native workspace
+=============================================================
+The SHA-256 digests are for the generated Lean files with the names shown.
+Each file was independently elaborated with an axiom query appended.
+export shared-wiring as Standalone395.Wiring
+sha256 3374bb969c2732edf691252ba99810c9ce77194b7db0cdca6cdde3c1f849af53
+'Standalone395.Wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+export one-hot as Standalone395.OneHot
+sha256 638301d2dfe148fdfa588529987da473a1fd1b5f2d9bcf65c723ec3d81c7fa0e
+'Standalone395.OneHot' depends on axioms: [propext, Classical.choice, Quot.sound]
+export matrix-rank as Standalone395.Rank
+sha256 4629c1054eeaf5b87c4e5dae6ae9c9162f3e0a48e29db8e04aa929c96f4773a3
+'Standalone395.Rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+export shared-front as Standalone395.Front
+sha256 ff2dcba84f3278afb7c1aa141423473023beaf8d8c2b1e513fc4e4b8eef2f8fc
+'Standalone395.Front' depends on axioms: [propext, Classical.choice, Quot.sound]
+export incidence-decoder as Standalone395.Decoder
+sha256 11df42d0ec251e684eab2c2727834eef7b54350e5cf3a305326f4d75b01ce3a3
+'Standalone395.Decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
