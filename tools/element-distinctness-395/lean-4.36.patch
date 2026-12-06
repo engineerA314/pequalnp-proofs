@@ -1,0 +1,292 @@
+--- a/OAI/LinearAlgebra/MatrixExponent/Assembly/FreezeInput/Retain.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Assembly/FreezeInput/Retain.lean
+@@ -145,4 +145,5 @@
+   omega
+
++set_option maxHeartbeats 1000000 in
+ /-- For each request column, gather the whole neighbor list at the requested block,
+ then select the requested neighbor. Padding repeats existing rows and is removed
+--- a/OAI/LinearAlgebra/MatrixExponent/Assembly/Reset/Raw/Local.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Assembly/Reset/Raw/Local.lean
+@@ -226,6 +226,10 @@
+   Dispatch.site U.delivery (occName (G := U.G)) (endName U.post) (v, x)
+
+-private def port (q : U.End v x) :=
+-  dropSlot a U.Z.lo (v, x) (portOf _ _ _ _ _ _ Y U.delivery.agree U.delivery.slot q)
++private def port (q : U.End v x) :
++    Slots (relBase a U.Z.base) (demands U.G).ends (relHi a U.Z.depth) U.Z.capacity Y
++      (Site.drop a (v, x)) :=
++  dropSlot (ends := (demands U.G).ends) (hb := U.Z.depth) (cap := U.Z.capacity) (Y := Y)
++    a U.Z.lo (v, x) (portOf U.Z.leaf (demands U.G).point U.Z.good U.Z.link U.Z.outlet
++      (fun z => U.Z.capacity z.1) Y U.delivery.agree U.delivery.slot q)
+
+ private theorem port_key (q : U.End v x) :
+--- a/OAI/LinearAlgebra/MatrixExponent/BatchDescent/Encoded.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/BatchDescent/Encoded.lean
+@@ -38,5 +38,5 @@
+   have hs : (Nat.clog 2 w : ℝ) ≤ C * Real.log w := by
+     have hn : (2 : ℝ) ^ (Nat.clog 2 w).pred ≤ w := by
+-      exact_mod_cast (Nat.pow_pred_clog_lt_self (b := 2) (by decide) hw).le
++      exact_mod_cast (Nat.pow_pred_clog_lt_self 2 hw).le
+     have hl := Real.log_le_log (by positivity) hn
+     rw [Real.log_pow] at hl
+--- a/OAI/LinearAlgebra/MatrixExponent/Lookup/Scan.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Lookup/Scan.lean
+@@ -113,6 +113,4 @@
+     have h := ((head.par ih).pre (.middle .bit (word n) .bit (word n))).comp both
+     convert h.mono (n := 2 * (n + 1) + 1) (by omega) using 1
+-    funext ⟨x, y⟩
+-    simp [Prod.ext_iff]
+
+ private theorem step_net (a : Wire) :
+--- a/OAI/LinearAlgebra/MatrixExponent/Packing/Suffix.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Packing/Suffix.lean
+@@ -557,5 +557,5 @@
+   let s := 64 * n
+   have hn : 1 ≤ n := Nat.clog_pos (by decide) (by omega)
+-  have hpred : 2 ^ (n - 1) < 2 * D := Nat.pow_pred_clog_lt_self (by decide) (by omega)
++  have hpred : 2 ^ (n - 1) < 2 * D := Nat.pow_pred_clog_lt_self 2 (by omega)
+   have hpow : 2 ^ n ≤ 4 * D := by
+     rw [← Nat.sub_add_cancel hn, pow_succ]
+--- a/OAI/LinearAlgebra/MatrixExponent/Packing/TetherHost.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Packing/TetherHost.lean
+@@ -42,5 +42,5 @@
+   by_cases he : w = 1
+   · subst w; decide
+-  have h := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) (by omega : 1 < w)
++  have h := Nat.pow_pred_clog_lt_self 2 (by omega : 1 < w)
+   rw [Nat.pred_eq_sub_one] at h
+   have hp := Nat.clog_pos (by decide : 1 < 2) (by omega : 1 < w)
+--- a/OAI/LinearAlgebra/MatrixExponent/Routing/Control/Keys.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Routing/Control/Keys.lean
+@@ -363,5 +363,5 @@
+     constructor
+     · rintro ⟨hx, _⟩
+-      refine ⟨(), funext fun i => ULift.ext _ _ (funext fun j => Fin.ext ?_)⟩
++      refine ⟨(), funext fun i => ULift.ext (funext fun j => Fin.ext ?_)⟩
+       exact congrFun (congrFun ((init _ z hz ()).trans hx.symm) i) j
+     · rintro ⟨u, rfl⟩
+--- a/OAI/LinearAlgebra/MatrixExponent/Routing/Round.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Routing/Round.lean
+@@ -269,4 +269,5 @@
+   rw [he]
+   refine isOpen_iUnion fun j => ?_
++  dsimp only [J] at j
+   simp only [U, ofPred_and, ofPred_forall]
+   exact (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (by fun_prop)).inter
+@@ -838,5 +839,5 @@
+       intro v
+       induction v using Nat.strong_induction_on with
+-      | h v prev =>
++      | ind v prev =>
+         intro z u ht hu
+         by_cases hv : v = 0
+--- a/OAI/LinearAlgebra/MatrixExponent/Shaving/FieldStage.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Shaving/FieldStage.lean
+@@ -45,5 +45,5 @@
+     _ ≤ _ := by
+       apply Real.rpow_le_rpow (by positivity) _ hε.le
+-      exact_mod_cast (Nat.pow_pred_clog_lt_self (b := 2) (by decide) hn).le
++      exact_mod_cast (Nat.pow_pred_clog_lt_self 2 hn).le
+
+ theorem cost_le (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
+@@ -102,5 +102,5 @@
+   have hhi : Q ^ n ≤ h ^ (B + 1) := by
+     rw [show n = n.pred + 1 from (Nat.succ_pred_eq_of_pos hn).symm, pow_succ, pow_succ]
+-    exact Nat.mul_le_mul (Nat.pow_pred_clog_lt_self hQ hl).le hq
++    exact Nat.mul_le_mul (Nat.pow_pred_clog_lt_self Q hl).le hq
+   refine ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+     Module.Finite.of_finite, ?_, by rwa [hc], ?_⟩
+--- a/OAI/LinearAlgebra/MatrixExponent/Spectrum/Constrained.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Spectrum/Constrained.lean
+@@ -53,5 +53,6 @@
+       exact ⟨f, ⟨⟨f.map_zero, h1, f.map_add, hf, by simp⟩,
+         mem_iInter₂.mpr fun i hi => hj i (.inl hi)⟩, mem_iInter₂.mpr fun i hi => hj i (.inr hi)⟩
+-    exact hh.mono fun _ h => ⟨h.1.1, h.2⟩
++    obtain ⟨f, hV, hC⟩ := hh
++    exact ⟨f, hV.1, hC⟩
+   have convex : Convex ℝ K := by
+     apply (stateSet_convex (0 : S) 0).inter
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Control/Reorder.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Control/Reorder.lean
+@@ -34,5 +34,5 @@
+   funext i
+   induction hn : i.val using Nat.strong_induction_on generalizing i with
+-  | h n ih =>
++  | ind n ih =>
+     by_cases named : ∃ s v, a s = some (i, v)
+     · obtain ⟨s, v, hv⟩ := named
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Control/View.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Control/View.lean
+@@ -514,5 +514,5 @@
+       m.Solves P ν := by
+     induction h : m.fuel P using Nat.strong_induction_on generalizing m with
+-    | h n ih =>
++    | ind n ih =>
+       by_cases he : m.n = U
+       · exact Job.expire he
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Crossing/Form.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Crossing/Form.lean
+@@ -73,5 +73,5 @@
+         simpa only [List.map_cons, List.sum_cons, add_assoc] using hp (y :: zs) (by simp [hz])
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simpa using BinaryForm.const (1 : R)
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Plant/Decoded.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Plant/Decoded.lean
+@@ -39,5 +39,5 @@
+     wick k (xs ++ ys) = wick k xs * wick k ys := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simp
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Print/Children/Traces.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Print/Children/Traces.lean
+@@ -1,2 +1,3 @@
++import Batteries.Tactic.OpenPrivate
+ import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
+ import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Private/Preparation.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Private/Preparation.lean
+@@ -54,5 +54,5 @@
+     wickAux k n xs = wick k xs := by
+   induction n using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simp [wickAux, wick]
+@@ -123,5 +123,5 @@
+ theorem wick_odd {xs : List α} (h : xs.length % 2 = 1) : wick k xs = 0 := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simp at h
+@@ -155,5 +155,5 @@
+     wick k (p ++ y :: x :: s) = -wick k (p ++ x :: y :: s) := by
+   induction hn : p.length using Nat.strong_induction_on generalizing p s with
+-  | h n ih =>
++  | ind n ih =>
+     cases p with
+     | nil =>
+@@ -181,5 +181,5 @@
+     wick k (p ++ x :: x :: s) = 0 := by
+   induction hn : p.length using Nat.strong_induction_on generalizing p s with
+-  | h n ih =>
++  | ind n ih =>
+     cases p with
+     | nil => simp only [List.nil_append, wick_two, diag, zero_mul, contract_square, sub_self]
+@@ -246,5 +246,5 @@
+     wick (fun x y => c * k x y) xs = c ^ (xs.length / 2) * wick k xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     match xs with
+     | [] => subst n; simp
+@@ -296,5 +296,5 @@
+     partialAux k n P xs = partialWick k P xs := by
+   induction n using Nat.strong_induction_on generalizing xs P with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => cases n <;> rfl
+@@ -342,5 +342,5 @@
+       c * partialWick k P xs - partialWick k Q xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs P Q with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => rfl
+@@ -359,5 +359,5 @@
+     partialWick k (contract f P) xs = contract f (partialWick k P) xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs P with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => rfl
+@@ -376,5 +376,5 @@
+     wick (fun x y => k x y + l x y) xs = partialWick k (wick l) xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => rfl
+@@ -422,5 +422,5 @@
+       partialWick k (fun s => partialWick k (fun t => P (s ++ t)) ys) xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs P with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => rfl
+@@ -455,5 +455,5 @@
+     partialWick k P xs = partialWick k Q xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs P Q with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => exact h [] (by simp) rfl
+@@ -491,5 +491,5 @@
+     wick k (xs.map f) = wick (fun x y => k (f x) (f y)) xs := by
+   induction h : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => rfl
+@@ -561,5 +561,5 @@
+         simpa only [weight_cons, add_assoc] using hp (y :: zs) (by simp [hz])
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simpa [weight, energy] using h₁
+@@ -727,5 +727,5 @@
+     (fun i => partialWick k (P i) xs) ∈ M := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs P with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => exact h [] (by simp)
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Seam.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Seam.lean
+@@ -28,5 +28,5 @@
+     wick (fun x y => f x * f y * k x y) xs = (xs.map f).prod * wick k xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simp
+@@ -49,5 +49,5 @@
+     (h : ∀ x ∈ xs, ∀ y ∈ xs, k x y = l x y) : wick k xs = wick l xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => rfl
+@@ -71,5 +71,5 @@
+     f (wick k xs) = wick (fun x y => f (k x y)) xs := by
+   induction hn : xs.length using Nat.strong_induction_on generalizing xs with
+-  | h n ih =>
++  | ind n ih =>
+     cases xs with
+     | nil => simp
+--- a/OAI/LinearAlgebra/MatrixExponent/Sphere/Surface/Cardinality.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Sphere/Surface/Cardinality.lean
+@@ -450,5 +450,5 @@
+       (hdecr : y.potential U ≤ n) : Terms P good (k ^ n) (y.value P) := by
+     induction n using Nat.strong_induction_on generalizing y with
+-    | h n ih =>
++    | ind n ih =>
+       by_cases stop : y.Stopped
+       · exact (Terms.one (good := good) ⟨hy, valid, stop⟩).mono (pow_pos hk _)
+--- a/OAI/LinearAlgebra/MatrixExponent/Transcript/Seats.lean
++++ b/OAI/LinearAlgebra/MatrixExponent/Transcript/Seats.lean
+@@ -49,5 +49,5 @@
+ theorem pow_clog_le_twice {x : ℕ} (hx : 0 < x) : 2 ^ Nat.clog 2 x ≤ 2 * x := by
+   by_cases h : 1 < x
+-  · have hlt := Nat.pow_pred_clog_lt_self (b := 2) (by decide) h
++  · have hlt := Nat.pow_pred_clog_lt_self 2 h
+     have hpos : 0 < Nat.clog 2 x := Nat.clog_pos (by decide) h
+     rw [show Nat.clog 2 x = (Nat.clog 2 x).pred + 1 from (Nat.succ_pred_eq_of_pos hpos).symm, pow_succ']
