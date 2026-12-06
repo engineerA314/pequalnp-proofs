@@ -32,6 +32,10 @@ On 6 December 2026, the final module built on both pinned toolchains. The separa
 | OpenGoat · Lean 4.36.0 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Weis · Lean 4.34.1 | `d13f23b723b8a846827a245b89c10fc7d3f11612` |
 
+## Follow-up research
+
+[Shared front-end lower bounds, the crown obstruction, fixed-weight inputs and other applications](followup/README.md) are available with a stock OpenGoat/Mathlib replay and standalone proof exports.
+
 ## Project status
 
 This is an external verification artifact. The [official desk entry](https://pequalnp.com/desk/row?gap=L-clb-395) and [contribution rules](https://github.com/open-goat/pequalnp-proofs/blob/cce66d5278fa50bf4204c62d537f758f81a376ba/CONTRIBUTING.md) govern the project's `checked` label. The port depends on OpenAI's Lean development, Weis's corollary, CSLib and Complexitylib. As of 6 December 2026 the desk did not offer L-clb-395 for assignment, and those dependencies are outside the one-file submission's permitted imports.
