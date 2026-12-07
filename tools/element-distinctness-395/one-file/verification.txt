@@ -1,0 +1,56 @@
+Local verification, 7 December 2026, Korea
+
+Parent port commit bbe9340ca8fe645f13b33433688e410aeb21fe6f
+OpenGoat main inspected at 4db4bf951404b36631eab8311508cfb712268273
+OpenGoat Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+OpenAI math 3344da59991ed94f9ba711217b29c1d760badfa6
+Weis eea4c995b8693f510be51cb685765864863046fb
+Posted type SHA-256 f526bccc100e8717b9adfdf212b1c7e15dabf64d14980744c04a4f8d79951f00
+
+One-file builds and independent comparison with the posted type
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+simulation 46778 bytes, sha256 b8150d0403d8c5631e4da0d7a8c19831760e4fedfc561e482861358ab151df4f
+conditional 48819 bytes, sha256 80bfcddb195089d7154c991d55f84cb1dd740ee3d753dc80188b2e731bc46239
+Stock control rejected the exact file because OAI is not an approved module.
+exact 34209 bytes, sha256 f52536fbb0ba35ee57b8eef60ec02c955575bf7c027894b150b8b30bf8574065
+'PEqualNP.Outside.Clb395Simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Outside.Clb395Transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel passed with stock imports.
+'PEqualNP.Outside.L_clb_395' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel passed with core imports.
+
+Source measurement on the parent port
+full external and port constants 12658, OAI modules 191, constants without reported spans 4242, whole files with reported spans 4140686 bytes, union of referenced spans 2948015 bytes
+hard external and port constants 12464, OAI modules 190, constants without reported spans 4140, whole files with reported spans 4073454 bytes, union of referenced spans 2912743 bytes
+bridge external and port constants 208, OAI modules 7, constants without reported spans 91, whole files with reported spans 68790 bytes, union of referenced spans 30998 bytes
+layout external and port constants 47, OAI modules 4, constants without reported spans 24, whole files with reported spans 60376 bytes, union of referenced spans 3843 bytes
+
+Finite theorem and explicit examples
+'PEqualNP.Outside.Clb395FiveProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Outside.Crown' depends on axioms: [propext]
+'PEqualNP.Outside.Fano' depends on axioms: [propext]
+'PEqualNP.Outside.FiveDistinct' depends on axioms: [propext]
+'PEqualNP.Outside.FullProfiles' depends on axioms: [propext]
+'PEqualNP.Outside.InnerProduct' depends on axioms: [propext]
+Fresh kernel accepted the five-profile theorem and five individual witnesses.
+
+All five example circuits had the specified sizes and passed all 64 input pairs.
+The Python witness generator passed its three unit tests, including 400 constructed
+random cases with at most five row or column profiles. The general theorem is in Lean.
+
+Hashes of the fresh unmodified project source files used for the 8 by 8 checks
+PEqualNP/Defs/Base.lean  6b010a3577605e43ecd3f9121c1c2d0cfa82d8cfeb204c89a2c23154bc166e04
+PEqualNP/Defs/CircuitLowerBounds.lean  695e454d3e424e2cae4fa4677741681eac11de0462d0d9bc087a0e6a6ba03f69
+PEqualNP/Defs/CleanedNonEdge.lean  cb630025b0d4e63bd69e3fce4063920330c455bef9128795aeddab92b96b0f88
+PEqualNP/Defs/EdgeOwnership.lean  0322df743719c32de60a30b67ae1b9eab7996392e6928581c1b4b25dcb083d97
+PEqualNP/Defs/MetaComplexity.lean  863a9682c4e45a88aa71112f51d40cd2e308d2790acbcbcc4cf388cc8e8ce303
+PEqualNP/Defs/MetaComplexityLgp.lean  4c2cc3d969e23835b91ef4f0157c9cc04f4f7bb4bb845059e59193f4b8b65b89
+PEqualNP/Defs/MetaComplexityLgpMono.lean  dfecf7726cea5a2adbf2976c6e4aac2a4fe5c968713ba6ec84b267753b55c969
+PEqualNP/Defs/MetaComplexityMinimal.lean  d2d1cce5cd4a6b25815147cdf37d09436c2b50e6a528bb4b4bb687b6f4ffaabc
+PEqualNP/Defs/NestedCoverCircuit.lean  caee1d86e772be38b0354924e9ebb682285f602b4946b1592fd661fd2fe69571
+PEqualNP/Defs/Represents.lean  09f0390f30f5da016ecf83a5fbf2d6f52446f70bdf425103a82ffca08bce6f03
+PEqualNP/Defs/TopForm.lean  8a8ddba048b66d46a1bdf0a3e8aaedfad821b582149544bfd1ff49f970ad7058
+
+Finite theorem source SHA-256 a4638d23f752e22a206fec1b72848159ea82aca1272a89573edd60262efe7238
+
+No official desk acceptance is asserted.

@@ -1,0 +1,69 @@
+open PEqualNP.CircuitLowerBounds
+open PEqualNP.MetaComplexity (FanInTwo)
+open @@NETWORK@@ Filter
+
+/-- The row-major native correctness condition printed by the desk. -/
+def NativeED (w : ℕ) (C : Circuit) : Prop :=
+  ∀ x : Fin (2 * w * 2 ^ w) → Bool,
+    C.eval (List.ofFn x) = true ↔
+      ∀ i j : ℕ, i < 2 ^ w → j < 2 ^ w → i ≠ j →
+        ∃ b : ℕ, b < 2 * w ∧
+          (List.ofFn x).getD (i * (2*w) + b) false ≠ (List.ofFn x).getD (j * (2*w) + b) false
+
+/-- This theorem has no network-hardness assumption. The extra ten consist of
+six vertices from the fallback gate plus four in the circuit simulation. -/
+theorem simulate (w : ℕ) (hw : 0 < w) (C : Circuit) (hf : FanInTwo C) (hd : NativeED w C) :
+    ∃ m : ℕ, m ≤ 2 * listBits w + 6 * C.size + 10 ∧ Realizes (ZMod 2) w 1 m := by
+  have hn : 0 < 2^w * (2*w) := by positivity
+  let B := NativeCircuit.toBinary C hn
+  unfold NativeED at hd
+  rw [Nat.mul_comm (2*w) (2^w)] at hd
+  have he : ∀ x, B.eval x = decide (Function.Injective (Binary.rowBits x)) := by
+    intro x
+    rw [NativeCircuit.toBinary_eval C hn hf x]
+    apply Bool.eq_iff_iff.mpr
+    rw [decide_eq_true_eq]
+    exact (hd x).trans (NativeCircuit.flat_distinct x).symm
+  obtain ⟨m,hm,hR⟩ := Binary.realizes_of_circuit (ZMod 2) (Binary.layout w) B
+    (Binary.computes_of_ed B he)
+  change m ≤ 2 * listBits w + 6 * (C.size + 1) + 4 at hm
+  exact ⟨m, by omega, hR⟩
+
+/-- A single-list lower bound over the two-element field. This statement
+quantifies over trivalent network realizations and contains no Boolean circuit. -/
+def OneList : Prop :=
+  ∀ k : ℕ, ∃ w0 : ℕ, ∀ w ≥ w0, ∀ m : ℕ,
+    Realizes (ZMod 2) w 1 m → k * listBits w < m
+
+theorem oneList_of_many (hard : ManyList (Realizes (ZMod 2))) : OneList := by
+  obtain ⟨σ,hσ,hev⟩ := hard
+  intro k
+  have ht : Tendsto (fun w : ℕ => (w : ℝ)^σ) atTop atTop :=
+    (tendsto_rpow_atTop hσ).comp tendsto_natCast_atTop_atTop
+  obtain ⟨a,ha⟩ := eventually_atTop.1 hev
+  obtain ⟨b,hb⟩ := eventually_atTop.1 (ht.eventually_ge_atTop (3*(k:ℝ)))
+  refine ⟨max (max a b) 1, ?_⟩
+  intro w hw m hR
+  have hw1 : 1 ≤ w := by omega
+  have hn : 1 ≤ listBits w := by
+    unfold listBits
+    have := Nat.one_le_two_pow (n := w)
+    nlinarith
+  have h := ha w (by omega) 1 m le_rfl hn hR
+  simp only [Nat.cast_one,one_mul] at h
+  have hm := mul_le_mul_of_nonneg_left (hb w (by omega)) (show 0 ≤ (listBits w : ℝ) by positivity)
+  have hk : (k : ℝ) * (listBits w : ℝ) < (m : ℝ) := by nlinarith
+  exact_mod_cast hk
+
+theorem transfer (h : OneList) : @@STATEMENT@@ := by
+  intro c
+  obtain ⟨w0,hw⟩ := h (6*c+12)
+  refine ⟨max w0 1, ?_⟩
+  intro w hlarge C hf hd
+  have hp : 0 < w := by omega
+  obtain ⟨m,hm,hr⟩ := simulate w hp C hf hd
+  have hlow := hw w (by omega) m hr
+  have hn : 0 < listBits w := by unfold listBits; positivity
+  rw [Nat.add_mul, Nat.mul_assoc] at hlow
+  change c * listBits w < C.size
+  omega
