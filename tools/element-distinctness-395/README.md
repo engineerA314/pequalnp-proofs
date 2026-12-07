@@ -35,3 +35,7 @@ On 6 December 2026, the final module built on both pinned toolchains. The separa
 ## Project status
 
 This is an external verification artifact. The [official desk entry](https://pequalnp.com/desk/row?gap=L-clb-395) and [contribution rules](https://github.com/open-goat/pequalnp-proofs/blob/cce66d5278fa50bf4204c62d537f758f81a376ba/CONTRIBUTING.md) govern the project's `checked` label. The port depends on OpenAI's Lean development, Weis's corollary, CSLib and Complexitylib. As of 6 December 2026 the desk did not offer L-clb-395 for assignment, and those dependencies are outside the one-file submission's permitted imports.
+
+## December 7 response to the one-file request
+
+See the [one-file tests, native circuit simulation and the 8 by 8 five-profile theorem](one-file/README.md). The exact new file still requires one external module.
